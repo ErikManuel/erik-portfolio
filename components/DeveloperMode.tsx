@@ -1,6 +1,6 @@
 'use client';
 
-import { Terminal, Cpu, GitBranch, Database, Box, Code2, Gauge, Zap, Shield } from 'lucide-react';
+import { Terminal, GitBranch, Database, Box, Code2 } from 'lucide-react';
 import { useState, useRef } from 'react';
 
 interface DeveloperModeProps {
@@ -18,20 +18,16 @@ export default function DeveloperMode({ locale }: DeveloperModeProps) {
 
   const commands = {
     help: {
-      en: 'Available commands: help, about, skills, projects, experience, metrics, stack, clear',
-      es: 'Comandos disponibles: help, about, skills, projects, experience, metrics, stack, clear'
+      en: 'Available commands: help, about, skills, projects, experience, stack, clear',
+      es: 'Comandos disponibles: help, about, skills, projects, experience, stack, clear'
     },
     about: {
-      en: 'Erik Manuel - Senior Frontend Developer | 4+ years | Current: BBVA',
-      es: 'Erik Manuel - Frontend Developer Senior | 4+ años | Actual: BBVA'
+      en: 'Erik Manuel Calderón Juárez - Frontend Developer | Babel (client: BBVA)',
+      es: 'Erik Manuel Calderón Juárez - Frontend Developer | Babel (cliente: BBVA)'
     },
     skills: {
       en: 'Expert: React, Next.js, TypeScript | Intermediate: Node.js, Express, MongoDB | Tools: Git, Docker',
       es: 'Experto: React, Next.js, TypeScript | Intermedio: Node.js, Express, MongoDB | Herramientas: Git, Docker'
-    },
-    metrics: {
-      en: '📊 Performance: 98/100 | Accessibility: 96/100 | SEO: 100/100 | Best Practices: 95/100',
-      es: '📊 Rendimiento: 98/100 | Accesibilidad: 96/100 | SEO: 100/100 | Buenas prácticas: 95/100'
     },
     stack: {
       en: 'Frontend: Next.js 15.1, React 19, TypeScript 5.3, Tailwind 3.4 | Backend: Node 20, Express 4.18',
@@ -102,7 +98,7 @@ export default function DeveloperMode({ locale }: DeveloperModeProps) {
           </div>
         </div>
         <div className="px-4 py-2 bg-gray-800/50 border-t border-gray-800 flex gap-2 text-xs">
-          {['help', 'skills', 'metrics', 'stack', 'clear'].map((cmd) => (
+          {['help', 'skills', 'stack', 'clear'].map((cmd) => (
             <button
               key={cmd}
               onClick={() => executeCommand(cmd)}
@@ -113,55 +109,7 @@ export default function DeveloperMode({ locale }: DeveloperModeProps) {
           ))}
         </div>
       </div>
-
-      {/* Panel de Métricas Técnicas */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-gray-900 p-4 rounded-xl border border-gray-800">
-          <div className="flex items-center gap-2 mb-2">
-            <Gauge className="w-4 h-4 text-blue-400" />
-            <span className="text-xs text-gray-400">Performance</span>
-          </div>
-          <div className="text-2xl font-bold text-white">98</div>
-          <div className="w-full h-1 bg-gray-800 mt-2">
-            <div className="w-[98%] h-full bg-blue-500 rounded-full"></div>
-          </div>
-        </div>
-
-        <div className="bg-gray-900 p-4 rounded-xl border border-gray-800">
-          <div className="flex items-center gap-2 mb-2">
-            <Zap className="w-4 h-4 text-yellow-400" />
-            <span className="text-xs text-gray-400">Accesibilidad</span>
-          </div>
-          <div className="text-2xl font-bold text-white">96</div>
-          <div className="w-full h-1 bg-gray-800 mt-2">
-            <div className="w-[96%] h-full bg-yellow-500 rounded-full"></div>
-          </div>
-        </div>
-
-        <div className="bg-gray-900 p-4 rounded-xl border border-gray-800">
-          <div className="flex items-center gap-2 mb-2">
-            <Shield className="w-4 h-4 text-green-400" />
-            <span className="text-xs text-gray-400">SEO</span>
-          </div>
-          <div className="text-2xl font-bold text-white">100</div>
-          <div className="w-full h-1 bg-gray-800 mt-2">
-            <div className="w-full h-full bg-green-500 rounded-full"></div>
-          </div>
-        </div>
-
-        <div className="bg-gray-900 p-4 rounded-xl border border-gray-800">
-          <div className="flex items-center gap-2 mb-2">
-            <Cpu className="w-4 h-4 text-purple-400" />
-            <span className="text-xs text-gray-400">Best Practices</span>
-          </div>
-          <div className="text-2xl font-bold text-white">95</div>
-          <div className="w-full h-1 bg-gray-800 mt-2">
-            <div className="w-[95%] h-full bg-purple-500 rounded-full"></div>
-          </div>
-        </div>
-      </div>
-
-      {/* Stack Detallado */}
+              {/* Stack Detallado */}
       <div className="bg-gray-900 p-6 rounded-xl border border-gray-800">
         <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
           <Code2 className="w-5 h-5 text-blue-400" />

@@ -1,9 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useMode } from '@/contexts/ModeContext';
 import { useState, useRef } from 'react';
-import { Terminal, Cpu, GitBranch, Database, Box, Code2, Gauge, Zap, Shield } from 'lucide-react';
+import { Terminal, GitBranch, Database, Box, Code2 } from 'lucide-react';
 
 interface HeroProps {
   locale: string;
@@ -21,28 +22,24 @@ export default function Hero({ locale }: HeroProps) {
 
   const commands = {
     help: {
-      en: 'Available commands: help, about, skills, projects, experience, metrics, stack, clear',
-      es: 'Comandos disponibles: help, about, skills, projects, experience, metrics, stack, clear'
+      en: 'Available commands: help, about, skills, projects, experience, stack, clear',
+      es: 'Comandos disponibles: help, about, skills, projects, experience, stack, clear'
     },
     about: {
-      en: 'Erik Manuel - Senior Frontend Developer | 4+ years | Current: BBVA',
-      es: 'Erik Manuel - Frontend Developer Senior | 4+ años | Actual: BBVA'
+      en: 'Erik Manuel Calderón Juárez - Frontend Developer | Babel (client: BBVA)',
+      es: 'Erik Manuel Calderón Juárez - Frontend Developer | Babel (cliente: BBVA)'
     },
     skills: {
       en: 'Expert: React, Next.js, TypeScript | Intermediate: Node.js, Express, MongoDB | Tools: Git, Docker',
       es: 'Experto: React, Next.js, TypeScript | Intermedio: Node.js, Express, MongoDB | Herramientas: Git, Docker'
     },
     projects: {
-      en: '📁 Featured Projects:\n  • Ecommerce Demo (Next.js + MongoDB)\n  • Freelance Case Study (React + Node.js)\n  • Auth Dashboard (Next.js + Prisma)\n\n👉 Click on "View Projects" above to see details!',
-      es: '📁 Proyectos Destacados:\n  • Demo Ecommerce (Next.js + MongoDB)\n  • Caso Freelance (React + Node.js)\n  • Dashboard Auth (Next.js + Prisma)\n\n👉 ¡Haz clic en "Ver Proyectos" arriba para más detalles!'
+      en: '📁 Featured Projects:\n  • ErikStore (Next.js + Zustand)\n  • Freelance Case Study (React + Node.js)\n  • GitHub Analytics (TypeScript + Recharts)\n\n👉 Click on "View Projects" above to see details!',
+      es: '📁 Proyectos Destacados:\n  • ErikStore (Next.js + Zustand)\n  • Caso Freelance (React + Node.js)\n  • Analítica de GitHub (TypeScript + Recharts)\n\n👉 ¡Haz clic en "Ver Proyectos" arriba para más detalles!'
     },
     experience: {
-      en: '💼 Experience:\n  • BBVA (2022-present): Frontend Developer\n  • SAPAHU Project (2025): Fullstack Developer',
-      es: '💼 Experiencia:\n  • BBVA (2022-presente): Frontend Developer\n  • Proyecto SAPAHU (2025): Fullstack Developer'
-    },
-    metrics: {
-      en: '📊 Performance: 98/100 | Accessibility: 96/100 | SEO: 100/100 | Best Practices: 95/100',
-      es: '📊 Rendimiento: 98/100 | Accesibilidad: 96/100 | SEO: 100/100 | Buenas prácticas: 95/100'
+      en: '💼 Experience:\n  • Babel / BBVA (2026–present): Frontend Developer\n  • IDs Comercial / BBVA (2022–2025): Web Developer\n  • SAPAHU Project (2025): Fullstack Developer',
+      es: '💼 Experiencia:\n  • Babel / BBVA (2026–actualidad): Frontend Developer\n  • IDs Comercial / BBVA (2022–2025): Desarrollador web\n  • Proyecto SAPAHU (2025): Fullstack Developer'
     },
     stack: {
       en: 'Frontend: Next.js 15.1, React 19, TypeScript 5.3, Tailwind 3.4 | Backend: Node 20, Express 4.18',
@@ -91,7 +88,7 @@ export default function Hero({ locale }: HeroProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center">
           {/* Badge */}
-          <div className="inline-block mb-8 animate-fade-in">
+          <div className="inline-block mb-8">
             <span className="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm font-medium inline-flex items-center gap-2">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -104,35 +101,19 @@ export default function Hero({ locale }: HeroProps) {
           </div>
 
           {/* Título */}
-          <h1 className="text-5xl md:text-7xl font-bold mb-4 text-gray-900 dark:text-white animate-fade-up delay-100">
-            Erik Manuel
+          <h1 className="text-5xl md:text-7xl font-bold mb-4 text-gray-900 dark:text-white">
+            Erik Manuel Calderón Juárez
           </h1>
           
-          <p className="text-2xl md:text-3xl text-gray-600 dark:text-gray-300 mb-6 animate-fade-up delay-200">
+          <p className="text-2xl md:text-3xl text-gray-600 dark:text-gray-300 mb-6">
             Frontend Developer
           </p>
 
-          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-up delay-300">
+          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed">
             {locale === 'es' 
-              ? 'Especialista en React/Next.js con experiencia en banca empresarial (BBVA) y desarrollo fullstack.'
-              : 'React/Next.js specialist with enterprise banking experience (BBVA) and fullstack development.'}
+              ? 'Desarrollo interfaces para operaciones bancarias en Babel, con BBVA como cliente. En SAPAHU construí una aplicación de gestión con React, Node.js y MongoDB. Uso herramientas de IA para apoyar la implementación y la documentación técnica, y valido los cambios antes de integrarlos.'
+              : 'I build banking interfaces at Babel for BBVA. For SAPAHU, I built a management application with React, Node.js and MongoDB. I use AI tools to assist with implementation and technical documentation, and validate changes before integration.'}
           </p>
-
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-2xl mx-auto mb-12">
-            <div className="text-center hover-scale">
-              <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">4+</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400 uppercase">Años</div>
-            </div>
-            <div className="text-center hover-scale">
-              <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">BBVA</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400 uppercase">Empresarial</div>
-            </div>
-            <div className="text-center hover-scale">
-              <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">Fullstack</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400 uppercase">React + Node</div>
-            </div>
-          </div>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
@@ -146,13 +127,21 @@ export default function Hero({ locale }: HeroProps) {
             {/* Botón de descarga de CV con idioma dinámico */}
             <a
               href={locale === 'es' ? '/cv/Erik_Manuel_CV_ES.pdf' : '/cv/Erik_Manuel_CV_EN.pdf'}
-              download="Erik_Manuel_CV.pdf"
+              download={locale === 'es' ? 'Erik_Manuel_CV_ES.pdf' : 'Erik_Manuel_CV_EN.pdf'}
               className="px-8 py-3 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all hover:scale-105"
             >
               {locale === 'es' ? 'Descargar CV' : 'Download CV'}
             </a>
           </div>
 
+          <article className="mx-auto grid max-w-4xl items-center overflow-hidden rounded-2xl border border-gray-300 bg-white text-left dark:border-gray-700 dark:bg-gray-900 md:grid-cols-2">
+            <Image src="/images/saphu.webp" alt={locale === 'es' ? 'Panel de SAPAHU' : 'SAPAHU dashboard'} width={720} height={405} sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 960px) 50vw, 448px" loading="eager" fetchPriority="high" className="h-auto w-full" />
+            <div className="p-6 md:p-8">
+              <h2 className="mb-3 text-2xl font-bold text-gray-900 dark:text-white">SAPAHU · Huetamo</h2>
+              <p className="mb-4 text-gray-600 dark:text-gray-300">{locale === 'es' ? 'Gestión de contratos de agua y consulta de adeudos por antigüedad.' : 'Water contract management and outstanding balances by age.'}</p>
+              <Link className="font-semibold text-blue-700 underline underline-offset-4 dark:text-blue-300" href={`/${locale}/projects/sapahu-project`}>{locale === 'es' ? 'Explorar el caso SAPAHU' : 'Explore the SAPAHU case study'}</Link>
+            </div>
+          </article>
           {/* Developer Mode */}
           {mode === 'developer' && (
             <div className="mt-8 space-y-6 animate-fade-up delay-500">
@@ -198,54 +187,6 @@ export default function Hero({ locale }: HeroProps) {
                   ))}
                 </div>
               </div>
-
-              {/* Panel de Métricas Técnicas */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="bg-gray-900 p-4 rounded-xl border border-gray-800 hover-lift">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Gauge className="w-4 h-4 text-blue-400" />
-                    <span className="text-xs text-gray-400">Performance</span>
-                  </div>
-                  <div className="text-2xl font-bold text-white">98</div>
-                  <div className="w-full h-1 bg-gray-800 mt-2">
-                    <div className="w-[98%] h-full bg-blue-500 rounded-full"></div>
-                  </div>
-                </div>
-
-                <div className="bg-gray-900 p-4 rounded-xl border border-gray-800 hover-lift">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Zap className="w-4 h-4 text-yellow-400" />
-                    <span className="text-xs text-gray-400">Accesibilidad</span>
-                  </div>
-                  <div className="text-2xl font-bold text-white">96</div>
-                  <div className="w-full h-1 bg-gray-800 mt-2">
-                    <div className="w-[96%] h-full bg-yellow-500 rounded-full"></div>
-                  </div>
-                </div>
-
-                <div className="bg-gray-900 p-4 rounded-xl border border-gray-800 hover-lift">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Shield className="w-4 h-4 text-green-400" />
-                    <span className="text-xs text-gray-400">SEO</span>
-                  </div>
-                  <div className="text-2xl font-bold text-white">100</div>
-                  <div className="w-full h-1 bg-gray-800 mt-2">
-                    <div className="w-full h-full bg-green-500 rounded-full"></div>
-                  </div>
-                </div>
-
-                <div className="bg-gray-900 p-4 rounded-xl border border-gray-800 hover-lift">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Cpu className="w-4 h-4 text-purple-400" />
-                    <span className="text-xs text-gray-400">Best Practices</span>
-                  </div>
-                  <div className="text-2xl font-bold text-white">95</div>
-                  <div className="w-full h-1 bg-gray-800 mt-2">
-                    <div className="w-[95%] h-full bg-purple-500 rounded-full"></div>
-                  </div>
-                </div>
-              </div>
-
               {/* Stack Detallado */}
               <div className="bg-gray-900 p-6 rounded-xl border border-gray-800 hover-lift">
                 <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">

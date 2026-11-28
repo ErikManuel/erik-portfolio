@@ -1,18 +1,28 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+const requiredFields = ['first_name', 'last_name', 'email', 'subject', 'message'] as const;
+
+function escapeHtml(value: string) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { first_name, last_name, email, subject, message } = body;
+
 
     // Validaciones básicas
-    if (!first_name || !last_name || !email || !subject || !message) {
+    if (!body || requiredFields.some(field => typeof body[field] !== 'string' || !body[field].trim())) {
       return NextResponse.json(
         { error: 'Todos los campos son requeridos' },
         { status: 400 }
       );
     }
+
+    const { first_name, last_name, email, subject, message } = body;
+    const escaped = Object.fromEntries(requiredFields.map(field => [field, escapeHtml(body[field])]));
 
     // Validar formato de email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,24 +71,24 @@ export async function POST(req: Request) {
             <div class="content">
               <div class="field">
                 <div class="label">👤 Nombre completo:</div>
-                <div class="value">${first_name} ${last_name}</div>
+                <div class="value">${escaped.first_name} ${escaped.last_name}</div>
               </div>
               
               <div class="field">
                 <div class="label">📧 Email:</div>
                 <div class="value">
-                  <a href="mailto:${email}" style="color:#2563eb;">${email}</a>
+                  <a href="mailto:${escaped.email}" style="color:#2563eb;">${escaped.email}</a>
                 </div>
               </div>
               
               <div class="field">
                 <div class="label">📝 Asunto:</div>
-                <div class="value">${subject}</div>
+                <div class="value">${escaped.subject}</div>
               </div>
               
               <div class="field">
                 <div class="label">💬 Mensaje:</div>
-                <div class="value" style="white-space: pre-wrap;">${message}</div>
+                <div class="value" style="white-space: pre-wrap;">${escaped.message}</div>
               </div>
               
               <div class="field">
@@ -88,7 +98,7 @@ export async function POST(req: Request) {
             </div>
             <div class="footer">
               <p>Este mensaje fue enviado desde tu portafolio personal.</p>
-              <p>Puedes responder directamente a <a href="mailto:${email}" style="color:#2563eb;">${email}</a></p>
+              <p>Puedes responder directamente a <a href="mailto:${escaped.email}" style="color:#2563eb;">${escaped.email}</a></p>
             </div>
           </div>
         </body>

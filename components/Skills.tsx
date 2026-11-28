@@ -14,6 +14,7 @@ export default function Skills({ locale }: SkillsProps) {
     frontend: ['HTML5', 'CSS/SCSS', 'JavaScript (ES6+)', 'React.js', 'Next.js', 'LitElement', 'Cells'],
     backend: ['Node.js', 'Express', 'MongoDB', 'MySQL', 'PHP', 'Python'],
     tools: ['Git', 'VS Code', 'Postman', 'GitHub', 'Docker'],
+    ai: ['GitHub Copilot', 'ChatGPT', 'Gemini', 'Claude'],
     soft: ['Resolución de problemas', 'Atención al detalle', 'Trabajo colaborativo', 'Adaptabilidad', 'Comunicación efectiva', 'Documentación técnica']
   };
 
@@ -99,6 +100,18 @@ export default function Skills({ locale }: SkillsProps) {
                 </span>
               ))}
             </div>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800 md:col-span-2 lg:col-span-4">
+            <h3 className="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+              {locale === 'es' ? 'Herramientas de IA' : 'AI tools'}
+            </h3>
+            <ul className="flex flex-wrap gap-2">
+              {skills.ai.map(tool => (
+                <li key={tool} className="rounded-full bg-gray-200 px-3 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+                  {tool}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

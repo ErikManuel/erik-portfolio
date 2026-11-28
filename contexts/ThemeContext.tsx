@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -11,30 +11,26 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+function subscribe(onChange: () => void) {
+  window.addEventListener('storage', onChange);
+  window.addEventListener('themechange', onChange);
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener('themechange', onChange);
+  };
+}
+
+const readTheme = (): Theme => localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+const serverTheme = (): Theme => 'light';
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
-
+  const theme = useSyncExternalStore(subscribe, readTheme, serverTheme);
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    }
-  }, []);
-
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    localStorage.setItem('theme', theme === 'light' ? 'dark' : 'light');
+    window.dispatchEvent(new Event('themechange'));
   };
 
   return (

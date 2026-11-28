@@ -1,27 +1,11 @@
 import { projects } from '@/lib/projects';
-import { MetadataRoute } from 'next';
+import { siteOrigin } from '@/lib/site';
+import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://tu-dominio.dev';
-  
-  const routes = [
-    '',
-    '/projects',
-    '/about',
-    '/contact',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : 0.8,
-  }));
-
-  const projectRoutes = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
-
-  return [...routes, ...projectRoutes];
+  const paths = ['', '/projects', '/about', '/contact', ...projects.map(({ slug }) => `/projects/${slug}`)];
+  return paths.flatMap(path => {
+    const languages = { es: `${siteOrigin}/es${path}`, en: `${siteOrigin}/en${path}` };
+    return Object.values(languages).map(url => ({ url, alternates: { languages } }));
+  });
 }

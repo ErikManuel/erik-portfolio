@@ -11,7 +11,6 @@ export default function ContactPage({
 }) {
   const [locale, setLocale] = useState('');
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -57,17 +56,18 @@ export default function ContactPage({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormStatus('sending');
-    setErrorMessage('');
 
     const formData = new FormData(e.currentTarget);
 
     try {
       // Enviar el formulario a Formspree
-      await fetch('https://formspree.io/f/xnjgkjrw', {
+      const response = await fetch('https://formspree.io/f/xnjgkjrw', {
         method: 'POST',
         body: formData,
-        mode: 'no-cors',
+        headers: { Accept: 'application/json' },
       });
+
+      if (!response.ok) throw new Error('Contact submission rejected');
 
       // Limpiar el formulario usando la referencia
       if (formRef.current) {
@@ -76,10 +76,8 @@ export default function ContactPage({
       
       setFormStatus('sent');
       setTimeout(() => setFormStatus('idle'), 5000);
-    } catch (error) {
-      console.error('Error:', error);
+    } catch {
       setFormStatus('error');
-      setErrorMessage('Error de conexión. Intenta de nuevo.');
     }
   };
 
@@ -196,11 +194,12 @@ export default function ContactPage({
                 <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                   {/* Nombre completo */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       {isEs ? 'Nombre completo' : 'Full name'}
                     </label>
                     <input
                       type="text"
+                      id="contact-name"
                       name="name"
                       required
                       className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white"
@@ -210,11 +209,12 @@ export default function ContactPage({
 
                   {/* Email */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Email
                     </label>
                     <input
                       type="email"
+                      id="contact-email"
                       name="email"
                       required
                       className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white"
@@ -224,11 +224,12 @@ export default function ContactPage({
 
                   {/* Asunto */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label htmlFor="contact-subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       {isEs ? 'Asunto' : 'Subject'}
                     </label>
                     <input
                       type="text"
+                      id="contact-subject"
                       name="subject"
                       required
                       className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white"
@@ -238,10 +239,11 @@ export default function ContactPage({
 
                   {/* Mensaje */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       {isEs ? 'Mensaje' : 'Message'}
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       required
                       rows={6}
@@ -252,19 +254,24 @@ export default function ContactPage({
 
                   {/* Mensaje de error */}
                   {formStatus === 'error' && (
-                    <div className="p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 text-red-700 dark:text-red-300">
+                    <div role="alert" className="p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 text-red-700 dark:text-red-300">
                       <AlertCircle className="w-5 h-5" />
-                      <span>{errorMessage || (isEs ? 'Error al enviar. Intenta de nuevo.' : 'Error sending. Try again.')}</span>
+                      <span>
+                        {isEs ? 'No se pudo enviar el mensaje. ' : 'Your message could not be sent. '}
+                        <a href="mailto:erik.manuel.calderon@gmail.com" className="underline">
+                          {isEs ? 'Escríbeme por correo' : 'Email me directly'}
+                        </a>
+                      </span>
                     </div>
                   )}
 
                   {/* Botón de envío */}
                   <button
                     type="submit"
-                    disabled={formStatus !== 'idle'}
+                    disabled={formStatus === 'sending' || formStatus === 'sent'}
                     className="w-full px-6 py-4 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
-                    {formStatus === 'idle' && (
+                    {(formStatus === 'idle' || formStatus === 'error') && (
                       <>
                         <Send className="w-5 h-5" />
                         {isEs ? 'Enviar mensaje' : 'Send message'}

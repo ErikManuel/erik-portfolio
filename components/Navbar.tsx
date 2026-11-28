@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useMode } from '@/contexts/ModeContext';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Sun, Moon, Briefcase, Code2, Languages } from 'lucide-react';
 
 interface NavbarProps {
@@ -13,7 +13,23 @@ interface NavbarProps {
 export default function Navbar({ locale }: NavbarProps) {
   const { theme, toggleTheme } = useTheme();
   const { mode, toggleMode } = useMode();
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const mobileNavigation = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (mobileNavigation.current?.contains(target) || menuToggle.current?.contains(target)) return;
+      setIsOpen(false);
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePress, true);
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePress, true);
+  }, [isOpen]);
 
   const links = [
     { href: `/${locale}/projects`, label: locale === 'es' ? 'Proyectos' : 'Projects' },
@@ -22,7 +38,12 @@ export default function Navbar({ locale }: NavbarProps) {
   ];
 
   return (
-    <nav className="fixed top-0 w-full navbar-blur z-50">
+    <nav onKeyDown={event => {
+      if (event.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+        menuToggle.current?.focus();
+      }
+    }} aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'} className="fixed top-0 w-full navbar-blur z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -85,9 +106,12 @@ export default function Navbar({ locale }: NavbarProps) {
 
           {/* Mobile menu button */}
           <button
+            ref={menuToggle}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover-scale"
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-label={locale === 'es' ? 'Menú de navegación' : 'Navigation menu'}
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -95,8 +119,7 @@ export default function Navbar({ locale }: NavbarProps) {
       </div>
 
       {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+      <div ref={mobileNavigation} id="mobile-navigation" hidden={!isOpen} className="md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
           <div className="px-4 py-4 space-y-4">
             {links.map((link) => (
               <Link
@@ -158,7 +181,6 @@ export default function Navbar({ locale }: NavbarProps) {
             </div>
           </div>
         </div>
-      )}
     </nav>
   );
 }

@@ -32,8 +32,8 @@ export default function AboutPage({
   const profile = {
     title: isEs ? 'Frontend Developer' : 'Frontend Developer',
     description: isEs 
-      ? 'Frontend Developer con experiencia en desarrollo de interfaces web para entornos empresariales y proyectos fullstack. Especializado en JavaScript (ES6+), HTML, CSS/SCSS y construcción de componentes reutilizables. Experiencia práctica con React.js y Next.js, consumo de APIs REST, control de versiones con Git y trabajo colaborativo con equipos de diseño, QA y backend bajo metodologías ágiles.'
-      : 'Frontend Developer with experience in web interface development for enterprise environments and fullstack projects. Specialized in JavaScript (ES6+), HTML, CSS/SCSS and building reusable components. Hands-on experience with React.js and Next.js, REST API consumption, version control with Git, and collaborative work with design, QA, and backend teams under agile methodologies.'
+      ? 'Desarrollo componentes reutilizables con JavaScript, TypeScript, React, Next.js, Cells y LitElement. Mi experiencia abarca integración de APIs REST en banca y desarrollo fullstack para SAPAHU. Uso GitHub Copilot, ChatGPT, Gemini y Claude para apoyar la implementación y la documentación técnica, y valido los cambios antes de integrarlos.'
+      : 'I build reusable components with JavaScript, TypeScript, React, Next.js, Cells and LitElement. My work spans REST API integration in banking and full-stack development for SAPAHU. I use GitHub Copilot, ChatGPT, Gemini and Claude for implementation and technical documentation, and validate changes before integration.'
   };
 
   const experiences = [
@@ -297,8 +297,8 @@ export default function AboutPage({
                 <div className="space-y-3">
                   <div>
                     <div className="flex justify-between mb-1">
-                      <span className="text-gray-900 dark:text-white font-medium">Español</span>
-                      <span className="text-gray-500 dark:text-gray-400 text-sm">Nativo</span>
+                      <span className="text-gray-900 dark:text-white font-medium">{isEs ? 'Español' : 'Spanish'}</span>
+                      <span className="text-gray-500 dark:text-gray-400 text-sm">{isEs ? 'Nativo' : 'Native'}</span>
                     </div>
                     <div className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full">
                       <div className="h-full w-full bg-blue-600 rounded-full"></div>
@@ -306,8 +306,8 @@ export default function AboutPage({
                   </div>
                   <div>
                     <div className="flex justify-between mb-1">
-                      <span className="text-gray-900 dark:text-white font-medium">Inglés</span>
-                      <span className="text-gray-500 dark:text-gray-400 text-sm">Básico</span>
+                      <span className="text-gray-900 dark:text-white font-medium">{isEs ? 'Inglés' : 'English'}</span>
+                      <span className="text-gray-500 dark:text-gray-400 text-sm">A2</span>
                     </div>
                     <div className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full">
                       <div className="h-full w-[40%] bg-blue-600 rounded-full"></div>
